@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>noranosh.com</title>
+<style>html,body{margin:0;background:#fff}</style>
+<script id="maria-links" type="application/json">{"slow-cooker-beef-stroganoff":"https://noranosh.com/slow-cooker-beef-stroganoff/","slow-cooker-beef-tips-and-gravy":"https://noranosh.com/slow-cooker-beef-tips-and-gravy/","slow-cooker-chicken-enchilada-casserole":"https://noranosh.com/slow-cooker-chicken-enchilada-casserole/","slow-cooker-chicken-tortilla-soup":"https://noranosh.com/slow-cooker-chicken-tortilla-soup/","slow-cooker-cowboy-casserole":"https://noranosh.com/slow-cooker-cowboy-casserole/"}</script>
+<script>
+(function () {
+  var links = JSON.parse(document.getElementById("maria-links").textContent);
+  var parts = location.search.replace(/^\?/, "").split("&");
+  var slug = "";
+  try { slug = decodeURIComponent(parts.shift() || ""); } catch (e) {}
+  slug = slug.toLowerCase().replace(/\/+$/, "");
+  var to = links[slug];
+  if (!to) { document.title = "Page not found"; document.addEventListener("DOMContentLoaded", function () { document.body.textContent = "Page not found."; }); return; }
+  var extra = parts.filter(Boolean).join("&");
+  if (extra) {
+    var h = to.indexOf("#"), hash = h < 0 ? "" : to.slice(h), u = h < 0 ? to : to.slice(0, h);
+    to = u + (u.indexOf("?") < 0 ? "?" : "&") + extra + hash;
+  }
+  location.replace(to);
+})();
+</script>
+</head>
+<body>
+</body>
+</html>
